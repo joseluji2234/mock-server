@@ -1,0 +1,15 @@
+es\gob\justicia\pms\bmchelix\mock\model\ConfiguredMockResponse.class
+es\gob\justicia\pms\bmchelix\mock\model\MockRouteView.class
+es\gob\justicia\pms\bmchelix\mock\model\MockScenarioView.class
+es\gob\justicia\pms\bmchelix\mock\BmcHelixMockApplication.class
+es\gob\justicia\pms\bmchelix\mock\config\MockConfig.class
+es\gob\justicia\pms\bmchelix\mock\controller\BmcHelixMockController.class
+es\gob\justicia\pms\bmchelix\mock\controller\MockAdminController.class
+es\gob\justicia\pms\bmchelix\mock\service\MockScenarioService.class
+es\gob\justicia\pms\bmchelix\mock\service\MockResponseExecutor.class
+es\gob\justicia\pms\bmchelix\mock\model\MockRouteConfigRequest.class
+es\gob\justicia\pms\bmchelix\mock\model\TicketType.class
+es\gob\justicia\pms\bmchelix\mock\service\MockScenarioService$ScenarioDefinition.class
+es\gob\justicia\pms\bmchelix\mock\model\MockRouteKey.class
+es\gob\justicia\pms\bmchelix\mock\service\MockResponseRegistry.class
+es\gob\justicia\pms\bmchelix\mock\config\MockProperties.class

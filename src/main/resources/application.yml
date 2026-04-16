@@ -1,0 +1,16 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: bmchelix-mock-server
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+bmchelix:
+  mock:
+    simulateLatencyMs: 0

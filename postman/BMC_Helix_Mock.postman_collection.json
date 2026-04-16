@@ -1,0 +1,920 @@
+﻿{
+    "info":  {
+                 "name":  "BMC Helix Mock",
+                 "_postman_id":  "1b4efdf1-24f8-455f-8f06-88d7fb4d7990",
+                 "description":  "Coleccion para administrar y consumir el mock de BMC Helix.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "item":  [
+                 {
+                     "name":  "Admin Mock",
+                     "item":  [
+                                  {
+                                      "name":  "Admin - List Mocks",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/__admin/mocks",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "__admin",
+                                                                               "mocks"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Configure Incident Detail",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/__admin/mocks",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "__admin",
+                                                                               "mocks"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"method\": \"GET\",\n  \"path\": \"/api/v2/incident/INC999\",\n  \"status\": 200,\n  \"contentType\": \"application/json\",\n  \"headers\": {\n    \"X-Mock-Scenario\": \"resolved\"\n  },\n  \"body\": {\n    \"id\": \"INC999\",\n    \"summary\": \"Incidencia simulada desde Postman\",\n    \"status\": \"Resolved\",\n    \"statusReason\": \"Solved Permanently\",\n    \"modifiedDate\": \"2026-04-14T11:30:00Z\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - List Scenarios",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/__admin/mocks/scenarios",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "__admin",
+                                                                               "mocks",
+                                                                               "scenarios"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Activate Happy Path",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/__admin/mocks/scenarios/activate?code=happy-path",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "__admin",
+                                                                               "mocks",
+                                                                               "scenarios",
+                                                                               "activate"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "code",
+                                                                                    "value":  "happy-path"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Activate Ticket Resolved",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/__admin/mocks/scenarios/activate?code=ticket-resolved",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "__admin",
+                                                                               "mocks",
+                                                                               "scenarios",
+                                                                               "activate"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "code",
+                                                                                    "value":  "ticket-resolved"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Admin - Activate Technical Error 500",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/__admin/mocks/scenarios/activate?code=technical-error-500",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "__admin",
+                                                                               "mocks",
+                                                                               "scenarios",
+                                                                               "activate"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "code",
+                                                                                    "value":  "technical-error-500"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Authentication",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Login",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "X-Requested-By",
+                                                                         "value":  "XMLHttpRequest"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/rx/authentication/loginrequest",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "rx",
+                                                                               "authentication",
+                                                                               "loginrequest"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"userName\": \"usuario-integracion\",\n  \"password\": \"secret\",\n  \"locale\": \"es-ES\"\n}"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Attachment resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Download Attachment",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/attachment/download/HPD:WorkLog/1000000351/AGGADGGXJ6E3GAQX5FEYQX5FEY55OK",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "attachment",
+                                                                               "download",
+                                                                               "HPD:WorkLog",
+                                                                               "1000000351",
+                                                                               "AGGADGGXJ6E3GAQX5FEYQX5FEY55OK"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Change resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Create Change",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "X-Requested-By",
+                                                                         "value":  "XMLHttpRequest"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/change",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "change"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"summary\": \"Cambio planificado\",\n  \"description\": \"Despliegue controlado en produccion\",\n  \"priority\": 2,\n  \"impact\": 2,\n  \"urgency\": 2,\n  \"customer\": {\n    \"loginId\": \"usuario.justicia\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Get Change",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/change/CRQ000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "change",
+                                                                               "CRQ000000000001"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Update Change",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/change/CRQ000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "change",
+                                                                               "CRQ000000000001"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"status\": \"Implementation In Progress\",\n  \"statusReason\": \"Implementation Started\",\n  \"workInfo\": {\n    \"note\": \"Cambio actualizado desde Postman\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Change Search",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/change/search",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "change",
+                                                                               "search"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"limit\": 20,\n  \"offset\": 0,\n  \"criteria\": {\n    \"bindingExpression\": \"OR\",\n    \"conditions\": [\n      {\n        \"fieldName\": \"customer.loginId\",\n        \"fieldValue\": \"usuario.justicia\",\n        \"fieldType\": \"string\",\n        \"operation\": \"eq\"\n      }\n    ]\n  }\n}"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Foundation resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Support Groups",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/foundation/supportGroups",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "foundation",
+                                                                               "supportGroups"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"limit\": 20,\n  \"offset\": 0,\n  \"criteria\": {\n    \"bindingExpression\": \"AND\",\n    \"conditions\": [\n      {\n        \"fieldName\": \"loginId\",\n        \"fieldValue\": \"usuario.justicia\",\n        \"operation\": \"eq\"\n      }\n    ]\n  }\n}"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Incident resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Create Incident",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "X-Requested-By",
+                                                                         "value":  "XMLHttpRequest"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/incident",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "incident"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"summary\": \"Error en portal de autoconsumo\",\n  \"description\": \"El usuario no puede finalizar la operacion\",\n  \"priority\": 2,\n  \"impact\": 2,\n  \"urgency\": 2,\n  \"customer\": {\n    \"loginId\": \"usuario.justicia\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Get Incident",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/incident/INC999",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "incident",
+                                                                               "INC999"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Update Incident",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/incident/INC000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "incident",
+                                                                               "INC000000000001"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"status\": \"In Progress\",\n  \"statusReason\": \"Investigation In Progress\",\n  \"workInfo\": {\n    \"note\": \"Actualizacion simulada desde Postman\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Incident Search",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/incident/search",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "incident",
+                                                                               "search"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"limit\": 20,\n  \"offset\": 0,\n  \"sortBy\": [\n    {\n      \"field\": \"modifiedDate\",\n      \"order\": \"desc\"\n    }\n  ],\n  \"criteria\": {\n    \"bindingExpression\": \"OR\",\n    \"conditions\": [\n      {\n        \"fieldName\": \"customer.loginId\",\n        \"fieldValue\": \"usuario.justicia\",\n        \"fieldType\": \"string\",\n        \"operation\": \"eq\"\n      }\n    ]\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Incident Recommended",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/incident/INC000000000001/recommended/knowledge",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "incident",
+                                                                               "INC000000000001",
+                                                                               "recommended",
+                                                                               "knowledge"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Meta Data Operations resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Metadata Generic",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/metadata/task",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "metadata",
+                                                                               "task"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Person resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Get Person",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/person/usuario.justicia?fetchSupportGroups=Y",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "person",
+                                                                               "usuario.justicia"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "fetchSupportGroups",
+                                                                                    "value":  "Y"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Person Permission",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/person/permission?user=usuario.justicia\u0026permissiontype=userpermission",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "person",
+                                                                               "permission"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "user",
+                                                                                    "value":  "usuario.justicia"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "permissiontype",
+                                                                                    "value":  "userpermission"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Problem resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Create Problem",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "X-Requested-By",
+                                                                         "value":  "XMLHttpRequest"
+                                                                     }
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/problem",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "problem"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"summary\": \"Problema recurrente\",\n  \"description\": \"Incidencia repetida detectada por soporte\",\n  \"priority\": 2,\n  \"impact\": 2,\n  \"urgency\": 2,\n  \"customer\": {\n    \"loginId\": \"usuario.justicia\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Get Problem",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/problem/PBI000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "problem",
+                                                                               "PBI000000000001"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Update Problem",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/problem/PBI000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "problem",
+                                                                               "PBI000000000001"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"status\": \"Under Investigation\",\n  \"statusReason\": \"Root Cause Analysis\",\n  \"workInfo\": {\n    \"note\": \"Problema actualizado desde Postman\"\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Problem Search",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/problem/search",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "problem",
+                                                                               "search"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"limit\": 20,\n  \"offset\": 0,\n  \"criteria\": {\n    \"bindingExpression\": \"OR\",\n    \"conditions\": [\n      {\n        \"fieldName\": \"customer.loginId\",\n        \"fieldValue\": \"usuario.justicia\",\n        \"fieldType\": \"string\",\n        \"operation\": \"eq\"\n      }\n    ]\n  }\n}"
+                                                               }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Problem Recommended",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/problem/PBI000000000001/recommended/knowledge",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "problem",
+                                                                               "PBI000000000001",
+                                                                               "recommended",
+                                                                               "knowledge"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Ticket Search resource.",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Ticket Search",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/ticket/search",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "ticket",
+                                                                               "search"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"limit\": 20,\n  \"offset\": 0,\n  \"criteria\": {\n    \"bindingExpression\": \"OR\",\n    \"conditions\": [\n      {\n        \"fieldName\": \"customer.loginId\",\n        \"fieldValue\": \"usuario.justicia\",\n        \"fieldType\": \"string\",\n        \"operation\": \"eq\"\n      }\n    ]\n  }\n}"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Validate API Doc resource.",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Schema Report",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/api/schemaReport",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "api",
+                                                                               "schemaReport"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Validate API",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/api/validate",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "api",
+                                                                               "validate"
+                                                                           ]
+                                                              }
+                                                  }
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "WorkNote Resource",
+                     "item":  [
+                                  {
+                                      "name":  "Helix - Incident History",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/worknote/incident/INC000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "worknote",
+                                                                               "incident",
+                                                                               "INC000000000001"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Change History",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/worknote/change/CRQ000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "worknote",
+                                                                               "change",
+                                                                               "CRQ000000000001"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Problem History",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/worknote/problem/PBI000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "worknote",
+                                                                               "problem",
+                                                                               "PBI000000000001"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Generic Worknote History",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "header":  [
+
+                                                                 ],
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/worknote/task/TASK000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "worknote",
+                                                                               "task",
+                                                                               "TASK000000000001"
+                                                                           ]
+                                                              }
+                                                  }
+                                  },
+                                  {
+                                      "name":  "Helix - Create Worknote",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "header":  {
+                                                                     "key":  "Content-Type",
+                                                                     "value":  "application/json"
+                                                                 },
+                                                      "url":  {
+                                                                  "raw":  "{{baseUrl}}/api/v2/worknote/incident/INC000000000001",
+                                                                  "host":  [
+                                                                               "{{baseUrl}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "api",
+                                                                               "v2",
+                                                                               "worknote",
+                                                                               "incident",
+                                                                               "INC000000000001"
+                                                                           ]
+                                                              },
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"type\": \"General Information\",\n  \"activityType\": \"Update\",\n  \"note\": \"Nota creada desde Postman\",\n  \"viewAccess\": true\n}"
+                                                               }
+                                                  }
+                                  }
+                              ]
+                 }
+             ],
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://localhost:8089"
+                     }
+                 ]
+}
